@@ -1,0 +1,11 @@
+jaffle_shop_lakehouse:
+  target: "{{ env_var('DBT_ENV', 'prod') }}"
+  outputs:
+    prod:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4

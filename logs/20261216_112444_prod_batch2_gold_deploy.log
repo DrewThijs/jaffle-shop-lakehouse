@@ -1,0 +1,102 @@
+=== [gold][deploy] Running and testing dbt gold models ===
+04:26:08  Running with dbt=1.12.8
+04:26:08  Registered adapter: duckdb=1.11.1
+04:26:09  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:26:09  
+04:26:09  Concurrency: 4 threads (target='prod')
+04:26:09  
+04:26:10  1 of 10 START sql table model prod_gold.d_customers ............................ [RUN]
+04:26:10  2 of 10 START sql table model prod_gold.f_orders ............................... [RUN]
+04:26:10  3 of 10 START sql table model prod_gold.f_payments ............................. [RUN]
+04:26:10  4 of 10 START sql table model prod_gold.finance_daily_revenue .................. [RUN]
+04:26:10  1 of 10 OK created sql table model prod_gold.d_customers ....................... [OK in 0.69s]
+04:26:10  3 of 10 OK created sql table model prod_gold.f_payments ........................ [OK in 0.67s]
+04:26:10  4 of 10 OK created sql table model prod_gold.finance_daily_revenue ............. [OK in 0.69s]
+04:26:10  2 of 10 OK created sql table model prod_gold.f_orders .......................... [OK in 0.70s]
+04:26:10  5 of 10 START sql incremental model prod_gold.f_agg_daily_orders ............... [RUN]
+04:26:10  6 of 10 START sql incremental model prod_gold.f_agg_monthly_orders ............. [RUN]
+04:26:10  7 of 10 START sql table model prod_gold.f_agg_orders_by_status ................. [RUN]
+04:26:10  8 of 10 START sql table model prod_gold.f_agg_orders_by_user ................... [RUN]
+04:26:11  6 of 10 OK created sql incremental model prod_gold.f_agg_monthly_orders ........ [OK in 0.30s]
+04:26:11  7 of 10 OK created sql table model prod_gold.f_agg_orders_by_status ............ [OK in 0.30s]
+04:26:11  9 of 10 START sql incremental model prod_gold.f_agg_weekly_orders .............. [RUN]
+04:26:11  8 of 10 OK created sql table model prod_gold.f_agg_orders_by_user .............. [OK in 0.32s]
+04:26:11  10 of 10 START sql table model prod_gold.f_daily_revenue ....................... [RUN]
+04:26:11  5 of 10 OK created sql incremental model prod_gold.f_agg_daily_orders .......... [OK in 0.32s]
+04:26:11  10 of 10 OK created sql table model prod_gold.f_daily_revenue .................. [OK in 0.10s]
+04:26:11  9 of 10 OK created sql incremental model prod_gold.f_agg_weekly_orders ......... [OK in 0.13s]
+04:26:11  
+04:26:11  Finished running 3 incremental models, 7 table models in 0 hours 0 minutes and 1.53 seconds (1.53s).
+04:26:11  
+04:26:11  Completed successfully
+04:26:11  
+04:26:11  Done. PASS=10 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=10
+[WARN][prod_gold] Missing user info: 3 orders have no matching customer in prod_gold.d_customers (sample: order=400(user=900), order=1300(user=901), order=2200(user=902))
+[WARN][prod_gold] Missing payment info: 68 orders have payment_id IS NULL across dates [2018-04-13 .. 2018-04-14] (sample: order=1373(2018-04-13), order=1378(2018-04-13), order=1380(2018-04-13), order=1392(2018-04-13), order=1393(2018-04-13), order=1394(2018-04-13), order=1401(2018-04-13), order=1408(2018-04-13), order=1409(2018-04-13), order=1412(2018-04-13))
+[INFO][prod_gold] In-progress payments (is_payment_completed=FALSE): 5
+04:26:17  Running with dbt=1.12.8
+04:26:18  Registered adapter: duckdb=1.11.1
+04:26:19  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:26:19  
+04:26:19  Concurrency: 4 threads (target='prod')
+04:26:19  
+04:26:19  1 of 22 START test assert_daily_revenue_matches_finance ........................ [RUN]
+04:26:19  2 of 22 START test assert_gold_orders_referential_integrity .................... [RUN]
+04:26:19  3 of 22 START test not_null_d_customers_email_hash ............................. [RUN]
+04:26:19  4 of 22 START test not_null_d_customers_id ..................................... [RUN]
+04:26:20  3 of 22 PASS not_null_d_customers_email_hash ................................... [PASS in 0.28s]
+04:26:20  4 of 22 PASS not_null_d_customers_id ........................................... [PASS in 0.27s]
+04:26:20  2 of 22 WARN 71 assert_gold_orders_referential_integrity ....................... [WARN 71 in 0.29s]
+04:26:20  1 of 22 WARN 10 assert_daily_revenue_matches_finance ........................... [WARN 10 in 0.31s]
+04:26:20  5 of 22 START test not_null_d_customers_ver .................................... [RUN]
+04:26:20  6 of 22 START test not_null_f_agg_daily_orders_order_date ...................... [RUN]
+04:26:20  7 of 22 START test not_null_f_agg_monthly_orders_order_month ................... [RUN]
+04:26:20  8 of 22 START test not_null_f_agg_orders_by_status_status ...................... [RUN]
+04:26:20  6 of 22 PASS not_null_f_agg_daily_orders_order_date ............................ [PASS in 0.10s]
+04:26:20  7 of 22 PASS not_null_f_agg_monthly_orders_order_month ......................... [PASS in 0.08s]
+04:26:20  8 of 22 PASS not_null_f_agg_orders_by_status_status ............................ [PASS in 0.08s]
+04:26:20  5 of 22 PASS not_null_d_customers_ver .......................................... [PASS in 0.11s]
+04:26:20  9 of 22 START test not_null_f_agg_orders_by_user_user_id ....................... [RUN]
+04:26:20  10 of 22 START test not_null_f_agg_weekly_orders_order_week .................... [RUN]
+04:26:20  11 of 22 START test not_null_f_daily_revenue_order_date ........................ [RUN]
+04:26:20  12 of 22 START test not_null_f_daily_revenue_payment_method .................... [RUN]
+04:26:20  10 of 22 PASS not_null_f_agg_weekly_orders_order_week .......................... [PASS in 0.09s]
+04:26:20  11 of 22 PASS not_null_f_daily_revenue_order_date .............................. [PASS in 0.08s]
+04:26:20  9 of 22 PASS not_null_f_agg_orders_by_user_user_id ............................. [PASS in 0.10s]
+04:26:20  12 of 22 PASS not_null_f_daily_revenue_payment_method .......................... [PASS in 0.08s]
+04:26:20  13 of 22 START test not_null_f_orders_id ....................................... [RUN]
+04:26:20  14 of 22 START test not_null_f_payments_id ..................................... [RUN]
+04:26:20  15 of 22 START test not_null_f_payments_is_payment_completed ................... [RUN]
+04:26:20  16 of 22 START test not_null_finance_daily_revenue_order_date .................. [RUN]
+04:26:20  13 of 22 PASS not_null_f_orders_id ............................................. [PASS in 0.12s]
+04:26:20  14 of 22 PASS not_null_f_payments_id ........................................... [PASS in 0.12s]
+04:26:20  17 of 22 START test not_null_finance_daily_revenue_payment_method .............. [RUN]
+04:26:20  15 of 22 PASS not_null_f_payments_is_payment_completed ......................... [PASS in 0.11s]
+04:26:20  18 of 22 START test unique_d_customers_id ...................................... [RUN]
+04:26:20  16 of 22 PASS not_null_finance_daily_revenue_order_date ........................ [PASS in 0.14s]
+04:26:20  19 of 22 START test unique_f_agg_orders_by_status_status ....................... [RUN]
+04:26:20  20 of 22 START test unique_f_agg_orders_by_user_user_id ........................ [RUN]
+04:26:20  17 of 22 PASS not_null_finance_daily_revenue_payment_method .................... [PASS in 0.13s]
+04:26:20  18 of 22 PASS unique_d_customers_id ............................................ [PASS in 0.12s]
+04:26:20  21 of 22 START test unique_f_orders_id ......................................... [RUN]
+04:26:20  19 of 22 PASS unique_f_agg_orders_by_status_status ............................. [PASS in 0.12s]
+04:26:20  20 of 22 PASS unique_f_agg_orders_by_user_user_id .............................. [PASS in 0.08s]
+04:26:20  22 of 22 START test unique_f_payments_id ....................................... [RUN]
+04:26:20  21 of 22 PASS unique_f_orders_id ............................................... [PASS in 0.04s]
+04:26:20  22 of 22 PASS unique_f_payments_id ............................................. [PASS in 0.04s]
+04:26:20  
+04:26:20  Finished running 22 data tests in 0 hours 0 minutes and 1.21 seconds (1.21s).
+04:26:20  
+04:26:20  Completed with 2 warnings:
+04:26:20  
+04:26:20  [WARNING]: in test assert_gold_orders_referential_integrity (tests\assert_gold_orders_referential_integrity.sql)
+04:26:20  [WARNING]: Got 71 results, configured to warn if != 0
+04:26:20  
+04:26:20    compiled code at target\compiled\jaffle_shop_lakehouse\tests\assert_gold_orders_referential_integrity.sql
+04:26:20  
+04:26:20  [WARNING]: in test assert_daily_revenue_matches_finance (tests\assert_daily_revenue_matches_finance.sql)
+04:26:20  [WARNING]: Got 10 results, configured to warn if != 0
+04:26:20  
+04:26:20    compiled code at target\compiled\jaffle_shop_lakehouse\tests\assert_daily_revenue_matches_finance.sql
+04:26:20  
+04:26:20  Done. PASS=20 WARN=2 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=22

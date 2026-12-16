@@ -1,0 +1,22 @@
+=== [bronze][deploy] Ingesting batch 1 into DuckDB ===
+[prod_bronze] orders: file_rows=3861 | valid=3861 + dlq=0 -> total=3861 (MATCH)
+[prod_bronze] payments: file_rows=3948 | valid=3948 + dlq=0 -> total=3948 (MATCH)
+[prod_bronze] customers: file_rows=500 | valid=500 + dlq=0 -> total=500 (MATCH)
+04:22:36  Running with dbt=1.12.8
+04:22:37  Registered adapter: duckdb=1.11.1
+04:22:38  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:22:38  
+04:22:38  Concurrency: 4 threads (target='prod')
+04:22:38  
+04:22:38  2 of 3 START test source_accepted_values_bronze_orders_op__r__c__u__d .......... [RUN]
+04:22:38  1 of 3 START test assert_bronze_data_anomalies ................................. [RUN]
+04:22:38  3 of 3 START test source_accepted_values_bronze_payments_op__r__c__u__d ........ [RUN]
+04:22:38  3 of 3 PASS source_accepted_values_bronze_payments_op__r__c__u__d .............. [PASS in 0.27s]
+04:22:38  2 of 3 PASS source_accepted_values_bronze_orders_op__r__c__u__d ................ [PASS in 0.27s]
+04:22:38  1 of 3 PASS assert_bronze_data_anomalies ....................................... [PASS in 0.27s]
+04:22:38  
+04:22:38  Finished running 3 data tests in 0 hours 0 minutes and 0.59 seconds (0.59s).
+04:22:38  
+04:22:38  Completed successfully
+04:22:38  
+04:22:38  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3

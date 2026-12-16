@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: prod_silver_orders
+    description: "SoT current-state orders (SCD Type 1 MERGE, 1 row per order id, strict DDL)."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["placed", "shipped", "completed", "return_pending", "returned"]
+              config:
+                where: "not is_deleted"
+
+  - name: prod_silver_payments
+    description: "SoT current-state payments (SCD Type 1 MERGE, 1 row per payment id, strict DDL)."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["pending", "success", "failed"]
+              config:
+                where: "not is_deleted"
+
+  - name: prod_silver_customers
+    description: "SoT current-state customers (SCD Type 0 OVERWRITE from latest bronze snapshot)."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+
+  - name: prod_silver_dlq
+    description: "Dead-letter queue capturing bad events rejected by Silver strict DDL rules."

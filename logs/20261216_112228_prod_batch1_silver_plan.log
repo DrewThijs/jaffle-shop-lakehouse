@@ -1,0 +1,21 @@
+=== [silver][plan] Silver layer execution plan (prod_silver) ===
+  - prod_silver.orders    : SCD Type 1 (MERGE, strict DDL)
+  - prod_silver.payments  : SCD Type 1 (MERGE, strict DDL, schema evolution)
+  - prod_silver.customers : SCD Type 0 (OVERWRITE from is_latest_ver=TRUE)
+  - prod_silver.dlq       : Bad-event capture table
+04:23:00  Running with dbt=1.12.8
+04:23:00  Registered adapter: duckdb=1.11.1
+04:23:01  Found 14 models, 34 data tests, 4 sources, 515 macros
+jaffle_shop_lakehouse.silver.prod_silver_customers
+jaffle_shop_lakehouse.silver.prod_silver_dlq
+jaffle_shop_lakehouse.silver.prod_silver_orders
+jaffle_shop_lakehouse.silver.prod_silver_payments
+jaffle_shop_lakehouse.silver.accepted_values_prod_silver_orders_status__placed__shipped__completed__return_pending__returned
+jaffle_shop_lakehouse.silver.accepted_values_prod_silver_payments_status__pending__success__failed
+jaffle_shop_lakehouse.assert_silver_sot_uniqueness
+jaffle_shop_lakehouse.silver.not_null_prod_silver_customers_id
+jaffle_shop_lakehouse.silver.not_null_prod_silver_orders_id
+jaffle_shop_lakehouse.silver.not_null_prod_silver_payments_id
+jaffle_shop_lakehouse.silver.unique_prod_silver_customers_id
+jaffle_shop_lakehouse.silver.unique_prod_silver_orders_id
+jaffle_shop_lakehouse.silver.unique_prod_silver_payments_id

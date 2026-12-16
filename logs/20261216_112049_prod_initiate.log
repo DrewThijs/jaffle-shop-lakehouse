@@ -1,0 +1,23 @@
+=== [initiate] Resetting DuckDB and deploying empty schemas from sql/ (0 rows) ===
+[initiate] Executed sql\extensions\01_install_extensions.sql
+[initiate] Executed sql\objects\01-bronze\02_orders.sql
+[initiate] Executed sql\objects\01-bronze\03_payments.sql
+[initiate] Executed sql\objects\01-bronze\04_customers.sql
+[initiate] Executed sql\objects\01-bronze\06_dlq.sql
+[initiate] Executed sql\objects\02-silver\02_orders.sql
+[initiate] Executed sql\objects\02-silver\03_payments.sql
+[initiate] Executed sql\objects\02-silver\04_customers.sql
+[initiate] Executed sql\objects\02-silver\05_dlq.sql
+[initiate] Executed sql\objects\03-gold\02_f_orders.sql
+[initiate] Executed sql\objects\03-gold\03_f_payments.sql
+[initiate] Executed sql\objects\03-gold\04_d_customers.sql
+[initiate] Executed sql\objects\03-gold\05_f_daily_revenue.sql
+[initiate] Executed sql\objects\03-gold\06_f_agg_daily_orders.sql
+[initiate] Executed sql\objects\03-gold\07_f_agg_weekly_orders.sql
+[initiate] Executed sql\objects\03-gold\08_f_agg_monthly_orders.sql
+[initiate] Executed sql\objects\03-gold\09_f_agg_orders_by_user.sql
+[initiate] Executed sql\objects\03-gold\10_f_agg_orders_by_status.sql
+[initiate] Executed sql\objects\03-gold\11_d_date.sql
+[initiate] Executed sql\objects\03-gold\12_finance_daily_revenue.sql
+[initiate] Reset C:\Users\Admin\Downloads\take-home-test\data\warehouse.duckdb using 20 SQL files (0 rows).
+=== [initiate] Done: all tables deployed from sql/ with 0 rows ===

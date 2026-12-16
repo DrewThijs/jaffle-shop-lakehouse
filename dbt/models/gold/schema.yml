@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: f_orders
+    description: "Gold orders mart (non-deleted current-state orders)."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+
+  - name: f_payments
+    description: "Gold payments mart (non-deleted current-state payments)."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: is_payment_completed
+        tests:
+          - not_null
+
+  - name: d_customers
+    description: "Gold customers mart with PII masking applied to name, email, and phone."
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: email_hash
+        tests:
+          - not_null
+      - name: ver
+        tests:
+          - not_null
+
+  - name: f_daily_revenue
+    description: "Gold daily revenue aggregate validated against Finance reference truth."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: payment_method
+        tests:
+          - not_null
+
+  - name: f_agg_daily_orders
+    description: "Daily orders aggregate (append mode)."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+
+  - name: f_agg_weekly_orders
+    description: "Weekly orders aggregate (append mode)."
+    columns:
+      - name: order_week
+        tests:
+          - not_null
+
+  - name: f_agg_monthly_orders
+    description: "Monthly orders aggregate (append mode)."
+    columns:
+      - name: order_month
+        tests:
+          - not_null
+
+  - name: f_agg_orders_by_user
+    description: "Orders aggregated by user (overwrite mode)."
+    columns:
+      - name: user_id
+        tests:
+          - not_null
+          - unique
+
+  - name: f_agg_orders_by_status
+    description: "Orders aggregated by status (overwrite mode)."
+    columns:
+      - name: status
+        tests:
+          - not_null
+          - unique
+
+  - name: finance_daily_revenue
+    description: "Finance reference truth CSV ingested directly into Gold."
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: payment_method
+        tests:
+          - not_null
