@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: "{{ env_var('DBT_ENV', 'prod') }}_bronze"
+    description: "Append-only raw ingestion layer (SCD Type 2 / event stream, loose DDL)."
+    tables:
+      - name: orders
+        description: "Raw CDC events for orders (Debezium -> Kafka -> CSV -> DuckDB)."
+        columns:
+          - name: op
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["r", "c", "u", "d"]
+                  config:
+                    severity: warn
+      - name: payments
+        description: "Raw CDC events for payments (includes schema evolution e.g. gateway in batch 2)."
+        columns:
+          - name: op
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["r", "c", "u", "d"]
+                  config:
+                    severity: warn
+      - name: customers
+        description: "Daily full snapshots of customers with ver and is_latest_ver."
+      - name: dlq
+        description: "Bronze dead-letter queue for malformed CSV rows separated during ingestion."

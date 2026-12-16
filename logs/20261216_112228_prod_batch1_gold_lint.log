@@ -1,0 +1,10 @@
+=== [gold][lint] Parsing and compiling dbt gold models ===
+04:23:25  Running with dbt=1.12.8
+04:23:25  Registered adapter: duckdb=1.11.1
+04:23:26  Performance info: C:\Users\Admin\Downloads\take-home-test\dbt\target\perf_info.json
+04:23:32  Running with dbt=1.12.8
+04:23:33  Registered adapter: duckdb=1.11.1
+04:23:34  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:23:34  
+04:23:34  Concurrency: 4 threads (target='prod')
+04:23:34  

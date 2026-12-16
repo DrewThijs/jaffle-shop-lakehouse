@@ -1,0 +1,46 @@
+=== [gold][plan] Gold layer execution plan (prod_gold) ===
+  - prod_gold.f_orders              : Non-deleted current-state orders (+ payment_id)
+  - prod_gold.f_payments            : Non-deleted payments (+ is_payment_completed)
+  - prod_gold.d_customers           : PII-masked customer dimension
+  - prod_gold.finance_daily_revenue : Finance reference CSV ingested in Gold
+  - prod_gold.f_daily_revenue       : Finance daily revenue agg + truth validation
+  - prod_gold.f_agg_daily_orders  : Daily orders agg (APPEND)
+  - prod_gold.f_agg_weekly_orders : Weekly orders agg (APPEND)
+  - prod_gold.f_agg_monthly_orders: Monthly orders agg (APPEND)
+  - prod_gold.f_agg_orders_by_user: Orders by user (OVERWRITE)
+  - prod_gold.f_agg_orders_by_status: Orders by status (OVERWRITE)
+04:23:40  Running with dbt=1.12.8
+04:23:41  Registered adapter: duckdb=1.11.1
+04:23:42  Found 14 models, 34 data tests, 4 sources, 515 macros
+jaffle_shop_lakehouse.gold.d_customers
+jaffle_shop_lakehouse.gold.f_agg_daily_orders
+jaffle_shop_lakehouse.gold.f_agg_monthly_orders
+jaffle_shop_lakehouse.gold.f_agg_orders_by_status
+jaffle_shop_lakehouse.gold.f_agg_orders_by_user
+jaffle_shop_lakehouse.gold.f_agg_weekly_orders
+jaffle_shop_lakehouse.gold.f_daily_revenue
+jaffle_shop_lakehouse.gold.f_orders
+jaffle_shop_lakehouse.gold.f_payments
+jaffle_shop_lakehouse.gold.finance_daily_revenue
+jaffle_shop_lakehouse.assert_daily_revenue_matches_finance
+jaffle_shop_lakehouse.assert_gold_orders_referential_integrity
+jaffle_shop_lakehouse.gold.not_null_d_customers_email_hash
+jaffle_shop_lakehouse.gold.not_null_d_customers_id
+jaffle_shop_lakehouse.gold.not_null_d_customers_ver
+jaffle_shop_lakehouse.gold.not_null_f_agg_daily_orders_order_date
+jaffle_shop_lakehouse.gold.not_null_f_agg_monthly_orders_order_month
+jaffle_shop_lakehouse.gold.not_null_f_agg_orders_by_status_status
+jaffle_shop_lakehouse.gold.not_null_f_agg_orders_by_user_user_id
+jaffle_shop_lakehouse.gold.not_null_f_agg_weekly_orders_order_week
+jaffle_shop_lakehouse.gold.not_null_f_daily_revenue_order_date
+jaffle_shop_lakehouse.gold.not_null_f_daily_revenue_payment_method
+jaffle_shop_lakehouse.gold.not_null_f_orders_id
+jaffle_shop_lakehouse.gold.not_null_f_payments_id
+jaffle_shop_lakehouse.gold.not_null_f_payments_is_payment_completed
+jaffle_shop_lakehouse.gold.not_null_finance_daily_revenue_order_date
+jaffle_shop_lakehouse.gold.not_null_finance_daily_revenue_payment_method
+jaffle_shop_lakehouse.gold.unique_d_customers_id
+jaffle_shop_lakehouse.gold.unique_f_agg_orders_by_status_status
+jaffle_shop_lakehouse.gold.unique_f_agg_orders_by_user_user_id
+jaffle_shop_lakehouse.gold.unique_f_orders_id
+jaffle_shop_lakehouse.gold.unique_f_payments_id

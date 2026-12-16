@@ -1,0 +1,6 @@
+=== [bronze][plan] Ingestion plan ===
+[PLAN][bronze] Target DB: C:\Users\Admin\Downloads\take-home-test\data\warehouse.duckdb
+[PLAN][bronze] Schema: prod_bronze | Batch: 2 | Write mode: APPEND + DLQ split
+  - data\batch_2\cdc_orders.csv -> prod_bronze.orders + prod_bronze.dlq (~5729 rows)
+  - data\batch_2\cdc_payments.csv -> prod_bronze.payments + prod_bronze.dlq (~3102 rows)
+  - data\batch_2\customers.csv -> prod_bronze.customers + prod_bronze.dlq (~500 rows) + ver/is_latest_ver (SCD2)

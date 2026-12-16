@@ -1,0 +1,23 @@
+=== [bronze][deploy] Ingesting batch 2 into DuckDB ===
+[prod_bronze] orders: file_rows=5729 | valid=5729 + dlq=0 -> total=5729 (MATCH)
+[prod_bronze] Schema evolved: added column 'gateway' (VARCHAR) to prod_bronze.payments
+[prod_bronze] payments: file_rows=3102 | valid=3100 + dlq=2 -> total=3102 (MATCH)
+[prod_bronze] customers: file_rows=500 | valid=500 + dlq=0 -> total=500 (MATCH)
+04:24:51  Running with dbt=1.12.8
+04:24:52  Registered adapter: duckdb=1.11.1
+04:24:53  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:24:53  
+04:24:53  Concurrency: 4 threads (target='prod')
+04:24:53  
+04:24:53  1 of 3 START test assert_bronze_data_anomalies ................................. [RUN]
+04:24:53  2 of 3 START test source_accepted_values_bronze_orders_op__r__c__u__d .......... [RUN]
+04:24:53  3 of 3 START test source_accepted_values_bronze_payments_op__r__c__u__d ........ [RUN]
+04:24:54  1 of 3 PASS assert_bronze_data_anomalies ....................................... [PASS in 0.19s]
+04:24:54  3 of 3 PASS source_accepted_values_bronze_payments_op__r__c__u__d .............. [PASS in 0.19s]
+04:24:54  2 of 3 PASS source_accepted_values_bronze_orders_op__r__c__u__d ................ [PASS in 0.19s]
+04:24:54  
+04:24:54  Finished running 3 data tests in 0 hours 0 minutes and 0.52 seconds (0.52s).
+04:24:54  
+04:24:54  Completed successfully
+04:24:54  
+04:24:54  Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3

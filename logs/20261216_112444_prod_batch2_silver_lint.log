@@ -1,0 +1,10 @@
+=== [silver][lint] Parsing and compiling dbt silver models ===
+04:25:00  Running with dbt=1.12.8
+04:25:00  Registered adapter: duckdb=1.11.1
+04:25:01  Performance info: C:\Users\Admin\Downloads\take-home-test\dbt\target\perf_info.json
+04:25:09  Running with dbt=1.12.8
+04:25:09  Registered adapter: duckdb=1.11.1
+04:25:10  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:25:10  
+04:25:10  Concurrency: 4 threads (target='prod')
+04:25:10  

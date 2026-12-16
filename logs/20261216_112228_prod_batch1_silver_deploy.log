@@ -1,0 +1,51 @@
+=== [silver][deploy] Running and testing dbt silver models ===
+04:23:07  Running with dbt=1.12.8
+04:23:08  Registered adapter: duckdb=1.11.1
+04:23:09  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:23:09  
+04:23:09  Concurrency: 4 threads (target='prod')
+04:23:09  
+04:23:09  1 of 4 START sql table model prod_silver.customers ............................. [RUN]
+04:23:09  2 of 4 START sql table model prod_silver.dlq ................................... [RUN]
+04:23:09  3 of 4 START sql incremental model prod_silver.orders .......................... [RUN]
+04:23:09  4 of 4 START sql incremental model prod_silver.payments ........................ [RUN]
+04:23:10  2 of 4 OK created sql table model prod_silver.dlq .............................. [OK in 0.70s]
+04:23:10  1 of 4 OK created sql table model prod_silver.customers ........................ [OK in 0.79s]
+04:23:10  3 of 4 OK created sql incremental model prod_silver.orders ..................... [OK in 0.76s]
+04:23:10  4 of 4 OK created sql incremental model prod_silver.payments ................... [OK in 0.77s]
+04:23:10  
+04:23:10  Finished running 2 incremental models, 2 table models in 0 hours 0 minutes and 1.16 seconds (1.16s).
+04:23:10  
+04:23:10  Completed successfully
+04:23:10  
+04:23:10  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+04:23:17  Running with dbt=1.12.8
+04:23:17  Registered adapter: duckdb=1.11.1
+04:23:18  Found 14 models, 34 data tests, 4 sources, 515 macros
+04:23:18  
+04:23:18  Concurrency: 4 threads (target='prod')
+04:23:18  
+04:23:19  1 of 9 START test accepted_values_prod_silver_orders_status__placed__shipped__completed__return_pending__returned  [RUN]
+04:23:19  2 of 9 START test accepted_values_prod_silver_payments_status__pending__success__failed  [RUN]
+04:23:19  3 of 9 START test assert_silver_sot_uniqueness ................................. [RUN]
+04:23:19  4 of 9 START test not_null_prod_silver_customers_id ............................ [RUN]
+04:23:19  2 of 9 PASS accepted_values_prod_silver_payments_status__pending__success__failed  [PASS in 0.35s]
+04:23:19  4 of 9 PASS not_null_prod_silver_customers_id .................................. [PASS in 0.35s]
+04:23:19  3 of 9 PASS assert_silver_sot_uniqueness ....................................... [PASS in 0.36s]
+04:23:19  1 of 9 PASS accepted_values_prod_silver_orders_status__placed__shipped__completed__return_pending__returned  [PASS in 0.36s]
+04:23:19  5 of 9 START test not_null_prod_silver_orders_id ............................... [RUN]
+04:23:19  6 of 9 START test not_null_prod_silver_payments_id ............................. [RUN]
+04:23:19  7 of 9 START test unique_prod_silver_customers_id .............................. [RUN]
+04:23:19  8 of 9 START test unique_prod_silver_orders_id ................................. [RUN]
+04:23:19  5 of 9 PASS not_null_prod_silver_orders_id ..................................... [PASS in 0.07s]
+04:23:19  6 of 9 PASS not_null_prod_silver_payments_id ................................... [PASS in 0.09s]
+04:23:19  9 of 9 START test unique_prod_silver_payments_id ............................... [RUN]
+04:23:19  8 of 9 PASS unique_prod_silver_orders_id ....................................... [PASS in 0.10s]
+04:23:19  7 of 9 PASS unique_prod_silver_customers_id .................................... [PASS in 0.11s]
+04:23:19  9 of 9 PASS unique_prod_silver_payments_id ..................................... [PASS in 0.02s]
+04:23:19  
+04:23:19  Finished running 9 data tests in 0 hours 0 minutes and 0.81 seconds (0.81s).
+04:23:19  
+04:23:19  Completed successfully
+04:23:19  
+04:23:19  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
